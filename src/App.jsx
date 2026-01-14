@@ -50,7 +50,7 @@ function App() {
     } catch (err) {
       // 登入失敗
       setIsAuth(false);
-      console.log(err.response);
+      alert(err.response.data.message);
     }
   };
 
@@ -68,7 +68,9 @@ function App() {
       axios.defaults.headers.common["Authorization"] = token;
 
       const res = await axios.post(`${API_BASE}/api/user/check`);
-      console.log(res.data);
+      if (res.data.success) {
+        alert("確認已登入");
+      }
     } catch (err) {
       console.log(err.response);
     }
